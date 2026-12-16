@@ -420,7 +420,7 @@ html[lang=en] .hero h1{font-size:min(2.85vw,46px)}
 </nav>
 <div class="utilities">
 <div class="lang"><button aria-pressed="true" data-lang="zh-CN">中文</button><i aria-hidden="true">/</i><button aria-pressed="false" data-lang="en">EN</button></div>
-<a class="link readme" href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/v0.1.0/README.zh-CN.md" target="_blank" rel="noopener">README <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+<a class="link readme" href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/main/README.zh-CN.md" target="_blank" rel="noopener">README <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
 </div>
 </header>
 <main>
@@ -576,7 +576,7 @@ test ! -e "$SKILL" &amp;&amp;
 <footer class="wrap flex dark">
 <p class="meta"><span lang="zh-CN">开放源码 · Apache-2.0</span><span lang="en">Open source · Apache-2.0</span></p>
 <div class="flex">
-<a class="link readme" href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/v0.1.0/README.zh-CN.md" target="_blank" rel="noopener">README <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+<a class="link readme" href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/main/README.zh-CN.md" target="_blank" rel="noopener">README <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
 <a class="link" href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/v0.1.0/examples/equipment/README.md" target="_blank" rel="noopener"><span lang="zh-CN">精选结果</span><span lang="en">Selected results</span> <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
 </div>
 </footer>
@@ -613,7 +613,8 @@ function updateLanguage(button) {
   const locale = button.dataset.lang
   setLanguage(locale)
   all('[data-lang]').forEach(item => item.setAttribute('aria-pressed', item === button))
-  all('.readme').forEach(a => a.href = 'https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/v0.1.0/' + (locale === 'en' ? 'README.md' : 'README.zh-CN.md'))
+  const readme = locale === 'en' ? 'README.md' : 'README.zh-CN.md'
+  all('.readme').forEach(a => a.href = new URL(readme, a.href).href)
   all('img').forEach(img => {
     img.dataset.zh ??= img.alt
     img.alt = locale === 'en' ? img.dataset.en : img.dataset.zh
