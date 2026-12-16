@@ -14,6 +14,8 @@ function matchLanguage(tag) {
   return base === 'zh' ? 'zh-CN' : base === 'en' ? 'en' : null
 }
 function initialLanguage() {
+  const requested = new URLSearchParams(location.search).get('lang')
+  if (requested==='zh-CN'||requested==='en') return requested
   let saved
   try { saved = localStorage.getItem(preference) } catch {}
   if (saved === 'zh-CN' || saved === 'en') return saved
@@ -389,7 +391,7 @@ html[lang=en] .hero h1{font-size:min(2.85vw,46px)}
 }
 </style>
 <link rel="stylesheet" href="preview.css">
-</head>
+<link rel="stylesheet" href="gear.css"></head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -410,27 +412,27 @@ html[lang=en] .hero h1{font-size:min(2.85vw,46px)}
 </svg>
 <header class="wrap flex">
 <a class="brand" href="#top"><svg class="mark" aria-hidden="true" viewBox="0 0 40 30"><path d="M0 28 9 2H17L8 28ZM11 28 20 2H28L19 28ZM22 28 31 2H39L30 28ZM33 28 39 11V28Z"/></svg>Real2Sim-Manufactory</a>
-<nav><a href="#gallery"><span lang="zh-CN">工程案例</span><span lang="en">Gallery</span></a>
+<nav><div role="tablist" class="projectTabs"><button role="tab" aria-controls="overview" id="tab-world"><span lang="zh-CN">工位</span><span lang="en">Workcell</span></button><button role="tab" aria-controls="manufactory" id="tab-hand">Manufactory</button></div><a href="#gallery"><span lang="zh-CN">工程案例</span><span lang="en">Gallery</span></a>
 <a href="#download"><span lang="zh-CN">下载与安装</span><span lang="en">Install</span></a>
-<a href="#skills"><span lang="zh-CN">优势</span><span lang="en">Why Skills</span></a>
-<a href="#case"><span lang="zh-CN">自举manufactory</span><span lang="en">自举manufactory</span></a>
+<a href="#equipment"><span lang="zh-CN">自主选配</span><span lang="en">Equipment</span></a>
+
 </nav>
 <div class="utilities">
 <div class="lang"><button aria-pressed="true" data-lang="zh-CN">中文</button><i aria-hidden="true">/</i><button aria-pressed="false" data-lang="en">EN</button></div>
 <a class="link readme" href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/main/README.zh-CN.md" target="_blank" rel="noopener">README <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
 </div>
 </header>
-<main>
+<main><div id="overview" role="tabpanel" aria-labelledby="tab-world">
 <section class="launch wrap">
 <div class="pitch">
 
 <h1><span lang="zh-CN">从真实场景到虚拟世界，<br><strong>从仿真走向自主制造。</strong></span><span lang="en">From real-world settings to virtual worlds. <strong>From simulation to autonomous manufacturing.</strong></span></h1>
 <p><span lang="zh-CN">用 Manufactory Skills 从视频和实测尺寸重建工位，在 MuJoCo 中试跑机器人任务，独立验收运动轨迹。</span><span lang="en">Use Manufactory Skills to build a workcell from footage and measurements, run a robot task in MuJoCo and check the trajectory independently.</span></p>
 <div class="cta">
-<a class="primary" href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/releases/download/v0.1.0/manufactory-sim.zip" download="manufactory-sim.zip"><span lang="zh-CN">下载 Skills</span><span lang="en">Download Skills</span> <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+<a class="primary" href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/raw/main/downloads/manufactory-sim.zip" download="manufactory-sim.zip"><span lang="zh-CN">下载 Skills</span><span lang="en">Download Skills</span> <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
 <button id="copy-install" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span lang="zh-CN">复制给 Claude Code</span><span lang="en">Copy for Claude Code</span></button>
 </div><div class="shortcuts"><a class="link" href="#gallery"><span lang="zh-CN">查看案例</span><span lang="en">Explore cases</span></a><a class="link" href="#start"><span lang="zh-CN">试跑工位</span><span lang="en">First run</span></a>
-<a class="link" href="#case"><span lang="zh-CN">自举manufactory</span><span lang="en">Case · 自举manufactory</span></a>
+<a class="link" href="#experiments"><span lang="zh-CN">抓取对照</span><span lang="en">Grasp replay</span></a><a class="link" href="#manufactory"><span lang="zh-CN">自举安装</span><span lang="en">Bootstrap assembly</span></a>
 </div>
 </div>
 
@@ -442,35 +444,47 @@ html[lang=en] .hero h1{font-size:min(2.85vw,46px)}
 <section id="gallery" class="wrap">
 <div class="eyebrow"><span lang="zh-CN">七个工程案例</span><span lang="en">7 ENGINEERING CASES</span></div>
 <div class="gallery-title"><h2><span lang="zh-CN">从工位到验收</span><span lang="en">From layout to evaluation</span></h2>
-<p><span lang="zh-CN">按场景查看拟定任务、素材与独立验收进度。</span><span lang="en">Explore proposed tasks, available views and independent checks.</span></p></div>
+<p><span lang="zh-CN">选择场景，查看任务示意与验收条件。</span><span lang="en">Choose a task to see its layout and acceptance criteria.</span></p></div>
 <div id="catalog"></div>
 <div id="focus-case" aria-live="polite"></div>
 </section>
+<section class="wrap equipment" id="equipment">
+<div class="eyebrow">03 &nbsp; / &nbsp; EQUIPMENT</div>
+<h2><span lang="zh-CN">自主选配</span><span lang="en">Choose your equipment</span></h2><p class="cadIntro"><span lang="zh-CN">从机器人到台式仪器，为工位挑选设备。蓝图展示项目参考设计，型号链接可查阅外部资料。</span><span lang="en">Choose equipment for your workcell. Blueprints show project designs. Model links lead to external references.</span></p>
+<div id="gear"></div>
+<details class="integration"><summary><span lang="zh-CN">如何把设备接入工位？</span><span lang="en">How do I integrate equipment?</span></summary><div class="pair">
+<article><h3><svg class="icon" aria-hidden="true"><use href="#cube"/></svg> <span lang="zh-CN">工位环境</span><span lang="en">Workcell</span></h3>
+<p><span lang="zh-CN">工位保存比例、设施位置和测量依据。MCP 工具可接入素材、搭建布局和提交审核。视频导入目前只生成固定设施，活动门、自由工件和接触参数需要单独建模。</span><span lang="en">The world holds scale, fixture locations and measurements. MCP tools handle intake, layout and review. Video intake produces fixed geometry only. Model moving doors, loose parts and contact properties separately.</span></p></article>
+<article><h3><svg class="icon" aria-hidden="true"><use href="#planning"/></svg> <span lang="zh-CN">机器人与工具</span><span lang="en">Robot and tooling</span></h3>
+<p><span lang="zh-CN">示例工位默认不带机械臂，可选配双臂，或接入兼容的本地 MJCF 模型。更换平台或末端工具时，需人工适配关节、驱动、安装接口和传感器，重新检查可达性、碰撞和视野。</span><span lang="en">Start with fixtures alone, add the demo arms or a compatible local MJCF model. A new platform or end effector needs manual adaptation of joints, drives, mounts and sensors. Recheck reach, collisions and camera coverage.</span></p></article>
+</div>
+
+</details></section>
 <section id="download" class="wrap block">
-<div class="eyebrow">01 · SKILLS</div>
+<div class="eyebrow">04 · SKILLS</div>
 <h2><span lang="zh-CN">下载与安装</span><span lang="en">Download and install</span></h2>
-<p class="product"><a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/releases/download/v0.1.0/Manufactory-v0.1.0.zip"><span lang="zh-CN">下载完整源码</span><span lang="en">Source ZIP</span></a> · <a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory">GitHub</a> · <a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/releases/download/v0.1.0/SHA256SUMS">SHA-256</a> · <a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/v0.1.0/research/README.md"><span lang="zh-CN">训练与复现</span><span lang="en">Training and reproduction</span></a></p>
+<p class="product"><a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/archive/refs/heads/main.zip"><span lang="zh-CN">下载完整源码</span><span lang="en">Source ZIP</span></a> · <a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory">GitHub</a> · <a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/main/downloads/SHA256SUMS">Skills SHA-256</a> · <a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/main/research/README.md"><span lang="zh-CN">训练与复现</span><span lang="en">Training and reproduction</span></a></p>
 <div class="onboard"><div>
 <h3><span lang="zh-CN">只装在当前项目</span><span lang="en">Install in this project only</span></h3>
-<p><span lang="zh-CN">将 <a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/releases/download/v0.1.0/manufactory-sim.zip" download="manufactory-sim.zip">manufactory-sim.zip</a> 放进新的空项目。在这里打开 Claude Code，把首屏复制的指令粘贴到对话框，发送后逐项审核。复制不会自动安装。</span><span lang="en">Save <a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/releases/download/v0.1.0/manufactory-sim.zip" download="manufactory-sim.zip">manufactory-sim.zip</a> in an empty project. Open Claude Code there, paste the copied instruction in chat, send it and review tool requests. Copying alone does not install anything.</span></p>
+<p><span lang="zh-CN">将 <a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/raw/main/downloads/manufactory-sim.zip" download="manufactory-sim.zip">manufactory-sim.zip</a> 放进新的空项目。在这里打开 Claude Code，把首屏复制的指令粘贴到对话框，发送后逐项审核。复制不会自动安装。</span><span lang="en">Save <a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/raw/main/downloads/manufactory-sim.zip" download="manufactory-sim.zip">manufactory-sim.zip</a> in an empty project. Open Claude Code there, paste the copied instruction in chat, send it and review tool requests. Copying alone does not install anything.</span></p>
 <p><span lang="zh-CN">安装后在新会话用 /manufactory-sim。已离线验证技能识别，未实测在线模型代装。完整项目另含 MCP 工具服务。</span><span lang="en">Try /manufactory-sim in a new session. Offline testing confirmed discovery only. Installation by a live model is unverified. The full project also includes the MCP tool server.</span></p>
-</div><div class="sample" id="instruction" tabindex="-1"><span lang="zh-CN">请检查当前目录的 manufactory-sim.zip，仅在本项目 .claude/skills 中安装，遇同名目录就停止。先说明依赖并等我确认，再用 uv 和 Python 3.12 运行技能的 line demo 合成定位练习，给我 PASS、FAIL 两份报告的路径和原因。</span><span lang="en">Inspect manufactory-sim.zip in this folder and install it only under this project’s .claude/skills. Stop if the skill exists. Explain dependencies and wait for approval, then use uv and Python 3.12 to run the skill’s synthetic line demo and show both report paths and the reasons for PASS and FAIL.</span></div></div>
+</div><div class="sample" id="instruction" tabindex="-1"><span lang="zh-CN">请检查当前目录的 manufactory-sim.zip，仅在本项目 .claude/skills 中安装，遇同名目录就停止。先说明依赖并等我确认，再用 uv 和 Python 3.12 运行技能的 line demo 合成定位练习，说明 PASS 和 FAIL 的判定依据。</span><span lang="en">Inspect manufactory-sim.zip in this folder and install it only under this project’s .claude/skills. Stop if the skill exists. Explain dependencies and wait for approval, then use uv and Python 3.12 to run the skill’s synthetic line demo and show the PASS and FAIL results and explain each verdict.</span></div></div>
 <div class="indexing" id="start"><div><h3><span lang="zh-CN">手动试跑 · 直线定位台</span><span lang="en">Manual first run · Sliding table</span></h3>
-<p><span lang="zh-CN">无需助手。准备 uv、Python 3.12、unzip、可用的 OpenGL 与 Blender 5。在只有 ZIP 的新项目中用 POSIX 终端执行。首次会下载依赖。已安装时只用首尾两行，复跑请换输出目录。</span><span lang="en">No assistant required. Use uv, Python 3.12, unzip, OpenGL and Blender 5. Run in a POSIX shell in a new folder containing only the ZIP. First use downloads dependencies. If installed, use only the first and last lines. Repeat in a fresh output folder.</span></p>
-<p><span lang="zh-CN">打开两份 report.html。末 200 毫秒保持在 430 ± 1 毫米内才通过。430 毫米指令应显示 PASS，420 毫米应显示 FAIL。这是入门练习，与研究案例分开。</span><span lang="en">Open both report.html files. Hold 430 ± 1 mm for the last 200 ms. Expect PASS for the 430 mm command and FAIL for 420 mm. This tutorial is separate from the research case.</span></p></div><pre>SKILL=.claude/skills/manufactory-sim
+<p><span lang="zh-CN">无需助手。准备 uv、Python 3.12 和 unzip。图文报告另需 OpenGL 与 Blender 5。在只有 ZIP 的新项目中用 POSIX 终端执行。首次会下载依赖。已安装时只用首尾两行，复跑请换输出目录。</span><span lang="en">No assistant required. Use uv, Python 3.12 and unzip. Rendered reports also need OpenGL and Blender 5. Run in a POSIX shell in a new folder containing only the ZIP. First use downloads dependencies. If installed, use only the first and last lines. Repeat in a fresh output folder.</span></p>
+<p><span lang="zh-CN">直接查看终端结果。末 200 毫秒保持在 430 ± 1 毫米内才通过。430 毫米指令应显示 PASS，420 毫米应显示 FAIL。这是入门练习，与研究案例分开。</span><span lang="en">Read the terminal results. Hold 430 ± 1 mm for the last 200 ms. Expect PASS for the 430 mm command and FAIL for 420 mm. This tutorial is separate from the research case.</span></p></div><pre>SKILL=.claude/skills/manufactory-sim
 test ! -e "$SKILL" &amp;&amp;
   mkdir -p .claude/skills &amp;&amp;
   unzip -n manufactory-sim.zip -d .claude/skills &amp;&amp;
   uv run --no-project --python 3.12 --with-requirements "$SKILL/scripts/requirements.txt" python "$SKILL/scripts/sim.py" line demo first-station</pre></div></section>
 <section id="skills" class="wrap block">
-<div class="eyebrow">02 · MANUFACTORY SKILLS</div>
-<h2><span lang="zh-CN">如何看出工位哪里出了错？</span><span lang="en">What went wrong in the workcell?</span></h2>
-<div class="benefits">
+<div class="eyebrow">05 · EMBODIED HARNESS</div>
+<h2><span lang="zh-CN">具身 Harness 如何验收动作？</span><span lang="en">How does the Harness verify motion?</span></h2>
+<p class="product"><span lang="zh-CN">System 2 每 200 毫秒检查最新观测。System 0 持续执行。脱手时请求原地重抓，收尾后由独立裁判读封存记录。</span><span lang="en">System 2 checks observations every 200 ms as System 0 acts. Loss triggers a request to regrasp in place. A separate evaluator reads the sealed record after execution.</span></p><div class="benefits">
 <div><h3><span lang="zh-CN">独立验收</span><span lang="en">Independent checks</span></h3><p><span lang="zh-CN">定位台按冻结的任务条件逐毫秒核对轨迹，忽略控制器自报的分数。</span><span lang="en">Check each millisecond against the frozen task. Ignore the controller’s own score.</span></p></div>
-<div><h3><span lang="zh-CN">失败留痕</span><span lang="en">Visible failures</span></h3><p><span lang="zh-CN">报告保留超差曲线和原因。缺失证据或版本不符会阻止评分。</span><span lang="en">Keep the error curve and the reason for failure. Missing evidence or mismatched revisions block scoring.</span></p></div>
+<div><h3><span lang="zh-CN">失败留痕</span><span lang="en">Visible failures</span></h3><p><span lang="zh-CN">记录保留超差样本和原因。缺失证据或版本不符会阻止评分。</span><span lang="en">Keep the samples and the reason for failure. Missing evidence or mismatched revisions block scoring.</span></p></div>
 <div><h3><span lang="zh-CN">可复现</span><span lang="en">Repeatable trials</span></h3><p><span lang="zh-CN">复用同一布局，更换设备或任务，对比输入版本、双视图和实测轨迹。</span><span lang="en">Reuse a layout, swap the tool or task and compare revisions, both views and measured traces.</span></p></div>
 </div>
-<p class="product"><span lang="zh-CN">MCP 为助手提供工具。Skills 按<a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/v0.1.0/skills/manufactory-sim/references/embodied-harness.md">具身 Harness 的设计</a>组织执行、独立验收和学习。微调只验证了合成数据上的离线流程。</span><span lang="en">MCP exposes tools. Skills follow the <a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/v0.1.0/skills/manufactory-sim/references/embodied-harness.md">embodied Harness design (中文)</a> for execution, evaluation and learning. Only the offline tuning procedure has been tested on synthetic data.</span></p>
+<p class="product"><span lang="zh-CN">MCP 为助手提供工具。Skills 按<a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/main/skills/manufactory-sim/references/embodied-harness.md">具身 Harness 的设计</a>组织执行、独立验收和学习。微调只验证了合成数据上的离线流程。</span><span lang="en">MCP exposes tools. Skills follow the <a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/main/skills/manufactory-sim/references/embodied-harness.md">embodied Harness design (中文)</a> for execution, evaluation and learning. Only the offline tuning procedure has been tested on synthetic data.</span></p>
 <div class="guide">
 <div class="brief">
 <h3><span lang="zh-CN">用 Skills 描述工位需求</span><span lang="en">A workcell brief for Skills</span></h3>
@@ -479,7 +493,7 @@ test ! -e "$SKILL" &amp;&amp;
 <p id="prompt"><span lang="zh-CN">$manufactory-sim 请参考视频搭建工位。台面实测高 760 mm，请按这个尺寸校准布局，标出取料区和装配区，列出需要复测的尺寸。给我看同一版的 MuJoCo 和 Blender 视图，等我确认。</span><span lang="en">$manufactory-sim Build a workcell from the attached video. Scale it using the measured bench height of 760 mm. Mark the pickup and assembly areas. List dimensions to recheck. Show the same revision in MuJoCo and Blender and wait for my approval.</span></p>
 <div class="flex"><span class="meta"><span lang="zh-CN">示例指令</span><span lang="en">SAMPLE BRIEF</span></span><button class="copy" aria-live="polite"><span id="copyLabel"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg> <span lang="zh-CN">复制指令</span><span lang="en">Copy brief</span></span><span hidden id="copied"><svg class="icon" aria-hidden="true"><use href="#check"/></svg> <span lang="zh-CN">已复制</span><span lang="en">Copied</span></span><span hidden id="manual"><span lang="zh-CN">已选中，请手动复制</span><span lang="en">Selected, copy manually</span></span></button></div>
 </div>
-<a class="link readme install" target="_blank" rel="noopener" href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/v0.1.0/README.zh-CN.md"><span lang="zh-CN">查看 Skills 安装说明</span><span lang="en">Skills setup guide</span> <svg class="icon" aria-hidden="true"><use href="#up"/></svg> </a>
+<a class="link readme install" target="_blank" rel="noopener" href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/main/README.zh-CN.md"><span lang="zh-CN">查看 Skills 安装说明</span><span lang="en">Skills setup guide</span> <svg class="icon" aria-hidden="true"><use href="#up"/></svg> </a>
 </div>
 <ol class="steps">
 <li><h3><span lang="zh-CN">校准比例，标出估算值</span><span lang="en">Set the scale</span></h3><p><span lang="zh-CN">用台面高度等实测尺寸校准画面。被遮挡的结构、工件质量和摩擦系数需要另行核实。</span><span lang="en">Use a measured feature such as bench height as a reference. Check hidden geometry, mass and friction separately.</span></p></li>
@@ -489,109 +503,48 @@ test ! -e "$SKILL" &amp;&amp;
 </div>
 
 </section>
-<section class="wrap equipment" id="equipment">
-<div class="eyebrow">WORLD &amp; ROBOT</div>
-<h2><span lang="zh-CN">保留工位，按工艺选配设备</span><span lang="en">Keep the layout. Choose the equipment.</span></h2>
-<div class="pair">
-<article><h3><svg class="icon" aria-hidden="true"><use href="#cube"/></svg> <span lang="zh-CN">工位环境</span><span lang="en">Workcell</span></h3>
-<p><span lang="zh-CN">工位保存比例、设施位置和测量依据。MCP 工具可接入素材、搭建布局和提交审核。视频导入目前只生成固定设施，活动门、自由工件和接触参数需要单独建模。</span><span lang="en">The world holds scale, fixture locations and measurements. MCP tools handle intake, layout and review. Video intake produces fixed geometry only. Model moving doors, loose parts and contact properties separately.</span></p></article>
-<article><h3><svg class="icon" aria-hidden="true"><use href="#planning"/></svg> <span lang="zh-CN">机器人与工具</span><span lang="en">Robot and tooling</span></h3>
-<p><span lang="zh-CN">示例工位默认不带机械臂，可选配双臂，或接入兼容的本地 MJCF 模型。更换平台或末端工具时，需人工适配关节、驱动、安装接口和传感器，重新检查可达性、碰撞和视野。</span><span lang="en">Start with fixtures alone, add the demo arms or a compatible local MJCF model. A new platform or end effector needs manual adaptation of joints, drives, mounts and sensors. Recheck reach, collisions and camera coverage.</span></p></article>
-</div>
-</section>
-<section id="algorithms" class="wrap block dark">
-<div class="eyebrow">01 · <span lang="zh-CN">自研 Harness 算法</span><span lang="en">Our embodied Harness</span></div>
-<h2><span lang="zh-CN">抓空以后，下一步怎么做？</span><span lang="en">What happens after a missed grasp?</span></h2>
-<p class="mission"><span lang="zh-CN">在监督实验 Maker B 中，4 mm 横销落地，两次重抓都没成功。手指已经合拢，工件却没有被夹住。我们据此设计了分层反馈与独立复核流程。</span><span lang="en">In supervised trial Maker B, a 4 mm pin fell. Both regrasp attempts failed. The fingers closed without securing the pin. This example illustrates the design of our feedback and review process.</span></p>
-<div class="benefits">
-<div><h3>System 2 · <span lang="zh-CN">编排与重试</span><span lang="en">Planning and recovery</span></h3><p><span lang="zh-CN">先等前一个动作结束或中止，记录腕角和工具回执。重新观察横销现在的位置，换角度，在预算内重试。回退旧快照另记分支。</span><span lang="en">Wait for completion or interruption. Record the wrist angle and tool feedback. Observe the pin again and retry from a different angle within budget. Restoring a snapshot starts a separate branch.</span></p></div>
-<div><h3>System 0 · <span lang="zh-CN">运动反馈</span><span lang="en">Motion feedback</span></h3><p><span lang="zh-CN">设计上结合视觉、指腹触觉与关节本体反馈来调节动作。即使腕部到位，指壳压住横销也可能没有指腹压力。夹持时检查握力，过载就中止。</span><span lang="en">The design combines vision, fingertip touch and joint feedback. The wrist may reach its target while a shell pins the part without pad pressure. Monitor grip force and abort on overload.</span></p></div>
-<div><h3><span lang="zh-CN">独立复核轨迹</span><span lang="en">Independent review</span></h3><p><span lang="zh-CN">执行前冻结工位、控制器与验收条件。由独立程序核对抬升、搬运、释放和保持，保留失败轨迹。只有同一轮满足所有必要条件才通过。</span><span lang="en">Freeze the scene, controller and criteria before execution. Independently check lift, transfer, release and retention. Keep failed traces and require every check in one run.</span></p></div></div>
-<p class="boundary"><span lang="zh-CN">这些步骤描述研究设计。合成样例只验证了离线微调流程，自动重抓和完整闭环尚未验证。</span><span lang="en">This is a research design. The synthetic example verifies offline fine-tuning only. Automated recovery and the full loop remain unverified.</span></p></section>
-<section id="case" class="wrap block dark">
-<div class="eyebrow"><span lang="zh-CN">02 · 自举灵巧手</span><span lang="en">02 · BOOTSTRAPPING A ROBOTIC HAND</span></div>
-<h2>自举manufactory</h2>
-<p class="mission"><span lang="zh-CN">目标是让两只机械手取出打印件、组指、装掌、紧固，最后测试整手。BH-03i 在一次监督实验中装好了三个预制模组，但四轮完整制造均未通过。下方可复核另一项散件装配的结果。</span><span lang="en">The goal is to retrieve printed parts, build a finger, fit it to a palm, fasten the assembly and test the whole hand. In one supervised BH-03i run, all three prefabricated modules passed. None of four full builds passed. Inspect a separate assembly from loose parts below.</span></p>
-<p class="meta"><span lang="zh-CN">技术标识</span><span lang="en">Technical ID</span> · Manufactory-Sim</p>
-<div class="caseGrid"><div>
-<h3><span lang="zh-CN">收到紧固回执，装配就合格了吗？</span><span lang="en">Does a fastening receipt mean the part fits?</span></h3>
-<p class="lead"><span lang="zh-CN">监督实验 assembly02 从取件开始，双臂在 294.01 仿真秒内只完成了部分装配。电路板和掌壳都有等效紧固回执，但末两秒只有电路板保持在公差内。</span><span lang="en">In supervised run assembly02, the robot retrieved a print and partially assembled the parts over 294.01 simulated seconds. The board and housing earned fastening receipts. Only the board stayed within tolerance over the final two seconds.</span></p>
-<p class="boundary"><span lang="zh-CN">可用随附的监督实验测量汇总离线复核评分。原始轨迹、控制器和第三方模型未随附，无法复演完整实验。首屏示意图与此实验相互独立。</span><span lang="en">Recheck the scores offline using the supervised run’s summary measurements. Full replay requires the original trajectories, controller and third-party models, which are omitted. The opening illustration is separate from this experiment.</span></p>
-<pre>python3 assembly02.py</pre><p><span lang="zh-CN">只需 Python 3.12。在项目根目录运行。输出中 geometry 为 incomplete 表示装配未完成。复核一致不等于装配合格。</span><span lang="en">Run from the project root with Python 3.12 alone. Expect geometry to read incomplete. The calculation can match even when assembly fails.</span></p><a class="primary" style="margin-top:18px" target="_blank" rel="noopener" href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/v0.1.0/examples/assembly02/README.md"><span lang="zh-CN">查看复核步骤</span><span lang="en">View inspection steps</span> ↗</a></div><ol class="steps">
-<li><h3><span lang="zh-CN">分清触发与保持</span><span lang="en">Separate locking from retention</span></h3><p><span lang="zh-CN">接触面符合要求、松手稳定 0.5 秒且偏差不超过 2 mm 和 3° 才触发等效紧固。回执只记录当时的锁定。</span><span lang="en">Contact, 0.5 s of stability after release and errors within 2 mm and 3° trigger an equivalent lock. The receipt records that event.</span></p></li>
-<li><h3><span lang="zh-CN">复核局部误差</span><span lang="en">Check local fit</span></h3><p><span lang="zh-CN">用末两秒的最大偏差判断。掌壳偏转 3.816°，超过上限。舵机侧翻，偏移 23.424 mm，未锁定。</span><span lang="en">Use peak errors over the final two seconds. The housing exceeded the angle limit at 3.816°. The servo tipped, missed by 23.424 mm and never locked.</span></p></li>
-<li><h3><span lang="zh-CN">整体验收未完成</span><span lang="en">Whole assembly incomplete</span></h3><p><span lang="zh-CN">相对尚未装入的 J7，23 件均未达到中立位标准。接线、通电和 30 g 负载测试未执行。</span><span lang="en">None of 23 parts met the neutral fit limits relative to the uninstalled J7. Wiring, powered operation and the 30 g load test were never reached.</span></p></li>
-</ol></div>
-<details id="research">
-<summary><span><span lang="zh-CN">案例中的选配设备 · BH-03i 灵巧手装配</span><span lang="en">Within this case · Optional BH-03i hand assembly</span></span><span class="expand"><span class="closed"><span lang="zh-CN">展开实验</span><span lang="en">View study</span></span><span class="opened"><span lang="zh-CN">收起</span><span lang="en">Collapse</span></span><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span></summary>
-<div class="results"><div>
-<div class="eyebrow">BH-03i</div>
-<h3><span lang="zh-CN">离装好一只手还有多远？</span><span lang="en">How close is a working hand?</span></h3>
-<p><span lang="zh-CN">用两只 BH-03i 装出第三只同款手，是这组实验的目标。目前还没有一轮通过全部验收。</span><span lang="en">The goal is to build a third BH-03i hand using two others. The complete task remains unsolved.</span></p>
-<a class="link" href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/v0.1.0/examples/equipment/README.md" target="_blank" rel="noopener"><span lang="zh-CN">精选结果</span><span lang="en">Selected results</span> <svg class="icon" aria-hidden="true"><use href="#up"/></svg> </a>
-</div>
-<article>
-<h3>Cell &nbsp;<span lang="zh-CN">模组装配</span><span lang="en">Module assembly</span></h3>
-<div class="score">3<span class="slash">/</span>3<small><span lang="zh-CN">个模组通过</span><span lang="en">modules passed</span></small></div>
-<p><span lang="zh-CN">在一次由 Codex 逐步控制的仿真中，三根预制手指在撤手后均保持对齐，达到等效紧固标准。实际拧紧螺钉和成品带载另考。</span><span lang="en">In a single simulation controlled step by step by Codex, three prefabricated fingers stayed aligned after release and earned equivalent fastening credit. Screw tightening and load handling require separate tests.</span></p>
-</article>
-<article>
-<h3>Maker &nbsp;<span lang="zh-CN">整手装配</span><span lang="en">Full assembly</span></h3>
-<div class="score">0<span class="slash">/</span>4<small><span lang="zh-CN">轮完成全流程</span><span lang="en">full runs passed</span></small></div>
-<p><span lang="zh-CN">从取打印件到拧紧六颗螺钉、夹放 30 g 负载，四轮均未走完全程。铰链门一轮在换版时封存，常开门首轮掉销，后两轮因过载停机。</span><span lang="en">No run went from part retrieval through six screws to lifting and releasing 30 g. The hinged-door run ended at a revision change. Of three fixed-open runs, one lost the pin and two stopped under load.</span></p>
-</article>
+<section class="wrap block" id="experiments"><div class="eyebrow">06 / MUJOCO 4.1.0</div>
+<h2><span lang="zh-CN">松手时机，差了多少？</span><span lang="en">When should the pads release?</span></h2>
+<div id="contactLab"><div>
+<p><span lang="zh-CN">两个夹垫搬运 40 克方块。切换松开时机，拖动时间轴，观察方块与夹垫中心何时分离。</span><span lang="en">Two pads carry a 40 g cube. Switch the release schedule and scrub to see when the cube separates from the pad center.</span></p>
+<button aria-pressed="true"><span lang="zh-CN">放稳再松开</span><span lang="en">Place first</span></button><button aria-pressed="false"><span lang="zh-CN">提前松开</span><span lang="en">Release early</span></button>
+<p><span lang="zh-CN">这里回放已记录的仿真，每 10 毫秒采样一次。蓝色轮廓为夹垫中心，实心方块为工件。用下方命令在源码根目录重新运行物理仿真。</span><span lang="en">Recorded simulation sampled every 10 ms. The outline tracks the pad center and the solid square tracks the part. Run fresh physics from the repository root.</span></p>
+<pre>uv run --frozen python research/hand/bench.py outputs/contact</pre>
+<a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/tree/main/research/hand"><span lang="zh-CN">实验源码与复现指南</span><span lang="en">Source and reproduction guide</span></a> · <a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/main/skills/manufactory-sim/scripts/grasp.py"><span lang="zh-CN">查看裁判</span><span lang="en">Evaluator</span></a></div>
+<figure><svg viewBox="0 0 480 400" aria-hidden="true"><defs><pattern id="mm" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M0 25V0H25" fill="none" stroke="#bad9ef"/></pattern></defs><path fill="url(#mm)" d="M0 0H480V365H0Z"/><path stroke="#0f466b" stroke-width="3" d="M0 365H480"/><rect id="part" width="150" height="150" x="-75" y="-75" rx="3" fill="#70bcfa"/><polyline id="trail" fill="none" stroke="#0069a5" stroke-width="3" stroke-dasharray="5 4"/><g id="jaw" fill="none" stroke="#094677" stroke-width="4"><rect x="-60" y="-60" width="120" height="120" rx="6"/><path d="M-10 0H10M0 -10V10"/></g><text id="apart" x="14" y="28" fill="#084878" font-size="17"></text></svg>
+<input aria-label="ms" type="range" min="0" max="2400" step="10" value="1250"><figcaption><output></output><strong class="stage"></strong></figcaption></figure></div></section><div class="wrap study-entry dark"><a href="#manufactory"><span lang="zh-CN">自举 Manufactory · 两只手能装出第三只吗？</span><span lang="en">Bootstrap · Can two hands build a third?</span> ↗</a></div>
+</div><div id="manufactory" role="tabpanel" aria-labelledby="tab-hand" hidden><section id="case" class="wrap launch hand-study">
+<div class="pitch"><div class="eyebrow"><span lang="zh-CN">Manufactory</span><span lang="en">Manufactory</span> · BH-03i</div>
+<h1><span lang="zh-CN">自举生产装配</span><span lang="en">Bootstrapping<br>robot assembly</span></h1>
+<p><span lang="zh-CN">让机器人用自己的两只手，装出第三只同样的灵巧手。一只手扶稳零件，另一只装上手指、拧紧螺钉。装好后，第三只手要能独立抓起并放下 30 克的物体。</span><span lang="en">The robot uses its two hands to build a third. One steadies the parts while the other fits the fingers and drives the screws. The new hand must then lift and release 30 g on its own.</span></p>
 
-</div>
-<div class="evidence">
-<button class="pin" data-trace="floor" aria-haspopup="dialog"><img src="contact.svg" id="contact" alt="白色指壳压住金色横销，黑色指腹悬在上方" data-en="White shells pin the gold cross-pin to the floor while black pads hover above it."><span>Ø 4 mm <svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span></button>
-<div><div class="eyebrow">MAKER &nbsp; / &nbsp; OPEN 01</div>
-<h3><span lang="zh-CN">横销落地之后</span><span lang="en">After the pin fell</span></h3>
-<p><span lang="zh-CN">常开门首轮，指壳压住了横销，两次试抓都没有形成对夹。图为事后分析示意。</span><span lang="en">In the first fixed-open run the shells pressed the pin down. Both attempts failed to grip it. These diagrams illustrate the failure.</span></p>
-<button class="link" data-trace="fall" aria-haspopup="dialog"><span lang="zh-CN">追踪 4 mm 横销</span><span lang="en">Trace the 4 mm pin</span> <svg class="icon" aria-hidden="true"><use href="#up"/></svg></button>
-</div></div>
-</details>
+<div class="shortcuts"><a class="link" href="#process"><span lang="zh-CN">装配步骤</span><span lang="en">Assembly steps</span> ↓</a></div></div>
+<figure class="bench"><div id="study-image" role="img"></div>
+<figcaption class="study-switch"><button data-hand="assembly" aria-controls="study-image" aria-pressed="true"><span lang="zh-CN">整手近景</span><span lang="en">Assembled</span></button><button data-hand="scene" aria-controls="study-image" aria-pressed="false"><span lang="zh-CN">装配目标示意</span><span lang="en">Assembly goal</span></button><button data-hand="parts" aria-controls="study-image" aria-pressed="false"><span lang="zh-CN">装配分解</span><span lang="en">Exploded view</span></button></figcaption></figure>
 </section>
-</main>
+<section id="nail" class="wrap block"><div class="eyebrow">N1 / CONTACT DESIGN</div><h2><span lang="zh-CN">让指端够到桌面上的横销</span><span lang="en">Reaching a pin on a flat surface</span></h2><div class="benefits"><div><h3><span lang="zh-CN">全包与自夹</span><span lang="en">Full wrap</span></h3><p><span lang="zh-CN">手指相互挤压也会产生触觉，先确认接触的是工件。</span><span lang="en">Finger-to-finger pressure can mimic grip. Check which body was touched.</span></p></div><div><h3><span lang="zh-CN">L 形贴片</span><span lang="en">L pad</span></h3><p><span lang="zh-CN">把接触面集中在指腹和端部，给低矮物件让出接近空间。</span><span lang="en">Keep contact on the face and the tip to approach low objects.</span></p></div><div><h3><span lang="zh-CN">甲片和甲根</span><span lang="en">Nail and root</span></h3><p><span lang="zh-CN">薄边探向工件，甲根测力和力矩。滑脱时用视觉重新定位。</span><span lang="en">A thin edge probes the part. The root senses loads. Vision relocates a slipped object.</span></p></div></div><a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/main/research/hand/n1.py"><span lang="zh-CN">N1 指端 CAD 源码</span><span lang="en">N1 fingertip CAD</span></a> · <a href="#experiments"><span lang="zh-CN">查看搬运对照</span><span lang="en">Compare release timing</span></a></section><section id="design" class="wrap block"><div class="eyebrow">BH-03i &nbsp; / &nbsp; DESIGN</div><h2><span lang="zh-CN">为什么把手指做成独立模组？</span><span lang="en">Why build the hand in modules?</span></h2><div class="benefits"><div><h3><span lang="zh-CN">先让零件站稳</span><span lang="en">Stabilize the parts</span></h3><p><span lang="zh-CN">机器人只有两只手。一只手要扶住掌座，另一只手要拿工具。把指节先组为模组，可以把整手安装拆成三次定位，减少同时要扶住的散件。</span><span lang="en">One hand holds the palm while the other uses a tool. Prefitting the finger joints turns final assembly into three placements with fewer loose parts to hold.</span></p></div><div><h3><span lang="zh-CN">给工具留出进路</span><span lang="en">Leave room for tools</span></h3><p><span lang="zh-CN">整手装配要拧紧六颗螺钉。装下一根手指之前，先检查螺丝刀能否沿螺钉轴线进入和退出，避免装好的手指挡住工具。</span><span lang="en">The full build requires six screws. Before placing the next finger, check that the driver can approach and withdraw along each screw axis without hitting a fitted finger.</span></p></div><div><h3><span lang="zh-CN">把装配和抓取分开验收</span><span lang="en">Test the grip separately</span></h3><p><span lang="zh-CN">零件就位，仍可能抓不住东西。整手还要独立抓起 30 克负载，再按要求松开。失败时，可以逐项排查定位、紧固和手指驱动。</span><span lang="en">A good fit alone cannot establish a working grip. The hand must lift and release 30 g independently. Check alignment, fastening and actuation separately when a trial fails.</span></p></div></div></section><section id="process" class="wrap block">
+<div class="eyebrow"><span lang="zh-CN">装配目标</span><span lang="en">Assembly objective</span></div>
+<h2><span lang="zh-CN">从一枚横销到整手负载</span><span lang="en">From a single pin to a load test</span></h2>
+<div class="process-list"><article><b>01</b><h3><span lang="zh-CN">取件</span><span lang="en">Retrieve</span></h3><p><span lang="zh-CN">准备两根预制手指，取出第三根手指的指节。夹稳后再移动，零件掉落就重新定位。</span><span lang="en">Start with two prefabricated fingers. Retrieve the link for the third. Check the grip and locate dropped parts again.</span></p></article><article><b>02</b><h3><span lang="zh-CN">组指</span><span lang="en">Build the fingers</span></h3><p><span lang="zh-CN">将固定弯折的指节与驱动对齐，用横销形成一个屈伸轴。接触垫朝向抓取区。</span><span lang="en">Align the bent link with its drive. A cross-pin makes one flexion axis. The pad faces the grasp area.</span></p></article><article><b>03</b><h3><span lang="zh-CN">装掌</span><span lang="en">Seat the modules</span></h3><p><span lang="zh-CN">两根手指插入并排的定位槽，拇指装在对面的转盘上。松手后复核位置和角度。</span><span lang="en">Seat two fingers side by side and the thumb on its opposing turntable. Recheck position and angle after release.</span></p></article><article><b>04</b><h3><span lang="zh-CN">紧固</span><span lang="en">Fasten</span></h3><p><span lang="zh-CN">每个模组有两个紧固点。完整制造要求六颗螺钉都实际旋入，等效锁定只记录一次就位。</span><span lang="en">Each module has two fastening points. The full test requires all six screws to be driven. An equivalent lock records seating only.</span></p></article><article><b>05</b><h3><span lang="zh-CN">整手测试</span><span lang="en">Test the hand</span></h3><p><span lang="zh-CN">成品需夹起 30 克重物，保持两秒，再主动松开。取件、装配、紧固和功能检查要在同一轮内完成。</span><span lang="en">The finished hand must lift 30 g, hold for two seconds and release. Retrieval, assembly, fastening and function must pass in one run.</span></p></article></div><p class="drawing-note"><span lang="zh-CN">图中按 BH-03i 的装配关系绘制，分解间距仅为说明。驱动、关节和触觉垫仍是概念设计。</span><span lang="en">The drawing illustrates BH-03i connections. Spacing is illustrative. Drives, joints and tactile pads are conceptual.</span></p></section>
+</div></main>
 <footer class="wrap flex dark">
 <p class="meta"><span lang="zh-CN">开放源码 · Apache-2.0</span><span lang="en">Open source · Apache-2.0</span></p>
 <div class="flex">
 <a class="link" href="CREDITS.md"><span lang="zh-CN">素材署名</span><span lang="en">Credits</span></a>
 <a class="link readme" href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/main/README.zh-CN.md" target="_blank" rel="noopener">README <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
-<a class="link" href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/v0.1.0/examples/equipment/README.md" target="_blank" rel="noopener"><span lang="zh-CN">精选结果</span><span lang="en">Selected results</span> <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+
 </div>
 </footer>
-<dialog class="dark" aria-labelledby="trace-title">
-<div class="flex bar"><div class="meta" id="trace-title">BH-03i &nbsp; / &nbsp; MAKER B</div><button id="dismiss" aria-label="关闭" ><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
-<div class="inspection">
-<img id="fall" src="fall.svg" alt="金色横销滑落桌沿" data-en="A gold cross-pin falls past the bench edge">
-<img id="floor" hidden alt="白色指壳压在横销上，黑色指腹悬空" data-en="The shells press down on the pin with the pads still in the air">
-<article>
-<div class="views" data-group="trace">
-<button aria-pressed="true" aria-controls="fall fall-text">01 &nbsp;<span lang="zh-CN">横销滑落</span><span lang="en">The fall</span></button>
-<button aria-pressed="false" aria-controls="floor floor-text">02 &nbsp;<span lang="zh-CN">接触示意</span><span lang="en">Contact</span></button>
-</div>
-<div aria-live="polite">
-<div id="fall-text">
-<h2><span lang="zh-CN">横销滑落桌沿</span><span lang="en">A pin slips away</span></h2>
-<p><span lang="zh-CN">Maker 常开门首轮，机器人已从热床取出打印件，装好了驱动。接着，直径 4 mm、长 27 mm 的横销滑落桌沿。左手探到地面，合指，抬起。空的。换个腕角再试，还是空的。</span><span lang="en">In the first fixed-open Maker run, the robot retrieved the print and installed the drive. A cross-pin 4 mm wide and 27 mm long fell off the bench. The left hand reached down and came up empty. A second wrist angle failed too.</span></p>
-</div>
-<div id="floor-text" hidden>
-<h2><span lang="zh-CN">压住了，却没夹住</span><span lang="en">Pinned but never gripped</span></h2>
-<p><span lang="zh-CN">白色指壳把横销压在地上，黑色指腹没有形成对夹。要区分外壳接触与有效抓取，应同时检查指腹压力和提起后的工件位置。</span><span lang="en">The white shells held the pin against the floor. The black pads failed to grip it. Check pad pressure and the position of the pin after lifting to distinguish contact from a grasp.</span></p>
-</div>
-</div>
-</article>
-</div>
-<p class="note"><span lang="zh-CN">两图根据研究记录绘制，未按比例，不是相机画面。</span><span lang="en">Schematic reconstruction from research notes. Images are unscaled illustrations.</span></p>
-</dialog>
 <script>
 const all = selector => document.querySelectorAll(selector)
 const byId = id => document.getElementById(id)
-const dialog = document.querySelector('dialog')
-byId('floor').src = byId('contact').src
 function updateLanguage(button) {
   const locale = button.dataset.lang
   setLanguage(locale)
+  all('a[href^="bootstrap.html"],a[href^="index.html"]').forEach(a=>{
+    const u=new URL(a.href)
+    a.setAttribute('href',u.pathname.split('/').pop()+'?lang='+locale+u.hash)
+  })
   all('[data-lang]').forEach(item => item.setAttribute('aria-pressed', item === button))
   const readme = locale === 'en' ? 'README.md' : 'README.zh-CN.md'
   all('.readme').forEach(a => a.href = new URL(readme, a.href).href)
@@ -602,30 +555,16 @@ function updateLanguage(button) {
   resetCopy()
   resetInstall()
   window.refreshPreview?.()
-  byId('dismiss').setAttribute('aria-label',locale === 'en' ? 'Close' : '关闭')
 }
 all('[data-lang]').forEach(button => button.onclick = () => {
   updateLanguage(button)
+  if (location.search.includes('lang=')) {
+    const u=new URL(location.href)
+    u.searchParams.set('lang',button.dataset.lang)
+    try { history.replaceState(null,'',u) } catch {}
+  }
   try { localStorage.setItem(preference, button.dataset.lang) } catch {}
 })
-function selectView(button) {
-  button.parentElement.querySelectorAll('button').forEach(choice => {
-    choice.setAttribute('aria-pressed', choice === button)
-    choice.getAttribute('aria-controls').split(' ').forEach(id => byId(id).hidden = choice !== button)
-  })
-}
-all('.views button').forEach(button => button.onclick = () => selectView(button))
-all('[data-trace]').forEach(button => button.onclick = () => {
-  selectView(dialog.querySelector('[aria-controls^="' + button.dataset.trace + ' "]'))
-  dialog.showModal()
-  dialog.scrollTop = 0
-})
-byId('dismiss').onclick = () => dialog.close()
-dialog.onclick = event => {
-  if (event.target !== dialog) return
-  const rect = dialog.getBoundingClientRect()
-  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close()
-}
 let timer
 function resetCopy() {
   clearTimeout(timer)
@@ -672,5 +611,5 @@ installButton.onclick = async () => {
 }
 updateLanguage(document.querySelector('[data-lang="' + document.documentElement.lang + '"]'))
 </script>
-<script src="gallery.js"></script><script src="diagram.js"></script><script src="viewer.js"></script></body>
+<script src="gallery.js"></script><script src="diagram.js"></script><script src="viewer.js"></script><script src="gear.js"></script><script src="tabs.js"></script><script src="samples.js"></script><script src="experiment.js"></script></body>
 </html>
