@@ -383,7 +383,21 @@ html[lang=en] .hero h1{font-size:min(2.85vw,46px)}
 }
 </style>
 <link rel="stylesheet" href="preview.css?v=media1">
-<link rel="stylesheet" href="gear.css?v=nav2"></head>
+<link rel="stylesheet" href="gear.css?v=nav2"><style>
+#harness{margin:32px auto 44px;max-width:900px;text-align:center;color:#104a80;line-height:1.35;font-size:clamp(14px,1.1vw,17px);scroll-margin-top:96px}
+.ha-shell{border:1px solid #86bae6;border-radius:12px;padding:clamp(12px,2vw,26px);background:#f5faff}
+#ha-title{font-size:clamp(16px,1.5vw,21px);font-weight:650;margin-bottom:16px}
+.ha-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1vw,14px)}
+.ha-row>div,.ha-core,.ha-world{display:grid;place-items:center;padding:12px 5px;border-radius:6px;background:#e0efff;border:1px solid #bedcfa;font-weight:550}
+.ha-row+.ha-core{margin-top:18px}.ha-core+.ha-row{margin-top:18px}
+.ha-core,.ha-world{width:min(100%,480px);margin-inline:auto}
+.ha-core{background:#cce6ff;border-color:#83bcef;font-weight:400;gap:3px}
+.ha-core b{color:#084982;font-size:1.14em}
+.ha-arrow{display:block;height:26px;width:16px;margin:3px auto;color:#2276bd}
+.ha-world{background:white;border-color:#86bae6}
+@media(max-width:540px){.ha-row>div{font-size:12px;padding:10px 2px;text-wrap:balance}.ha-shell{padding:12px 7px}.ha-core{font-size:13px}.ha-world{width:75%}}
+</style>
+</head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -472,7 +486,20 @@ test ! -e "$SKILL" &amp;&amp;
 <section id="skills" class="wrap block">
 <div class="eyebrow">05 / EMBODIED HARNESS</div>
 <h2><span lang="zh-CN">具身智能的执行系统</span><span lang="en">Embodied Agent Harness</span></h2>
-<p class="product"><span lang="zh-CN">System 2 每 200 毫秒根据最新观测调整计划。两次检查之间，System 0 持续控制动作。工件滑脱时，系统会请求重新定位并原地重抓。</span><span lang="en">System 2 reviews sensor data every 200 ms and adjusts the plan. System 0 keeps the robot moving between checks. If a part slips, the system requests a fresh location and another grasp in place.</span></p><div class="benefits">
+<p class="product"><span lang="zh-CN">System 2 每 200 毫秒根据最新观测调整计划。两次检查之间，System 0 持续控制动作。工件滑脱时，系统会请求重新定位并原地重抓。</span><span lang="en">System 2 reviews sensor data every 200 ms and adjusts the plan. System 0 keeps the robot moving between checks. If a part slips, the system requests a fresh location and another grasp in place.</span></p>
+<figure id="harness" aria-labelledby="ha-title">
+<div class="ha-shell">
+<div id="ha-title">Embodied Agent Harness</div>
+<div class="ha-row"><div><span lang="zh-CN">世界状态</span><span lang="en">World state</span></div><div><span lang="zh-CN">任务记忆</span><span lang="en">Task memory</span></div><div><span lang="zh-CN">动作技能</span><span lang="en">Motor skills</span></div></div>
+<div class="ha-core"><b>System 2 · <span lang="zh-CN">大脑</span><span lang="en">Brain</span></b><span lang="zh-CN">理解、规划、决策</span><span lang="en">Interpret, plan and decide</span></div>
+<svg class="ha-arrow" viewBox="0 0 16 26" aria-hidden="true"><path d="M3 8L8 3L13 8M8 3V23M3 18L8 23L13 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+<div class="ha-core"><b>System 0 · <span lang="zh-CN">小脑</span><span lang="en">Cerebellum</span></b><span lang="zh-CN">运动控制、实时响应</span><span lang="en">Motion control and real-time response</span></div>
+<div class="ha-row"><div><span lang="zh-CN">感知反馈</span><span lang="en">Sensory feedback</span></div><div><span lang="zh-CN">动作恢复</span><span lang="en">Recovery</span></div><div><span lang="zh-CN">物理约束</span><span lang="en">Physical constraints</span></div></div>
+</div>
+<svg class="ha-arrow" viewBox="0 0 16 26" aria-hidden="true"><path d="M3 8L8 3L13 8M8 3V23M3 18L8 23L13 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+<div class="ha-world"><span lang="zh-CN">物理环境</span><span lang="en">Physical world</span></div>
+</figure>
+<div class="benefits">
 <div><h3><span lang="zh-CN">独立验收</span><span lang="en">Independent evaluation</span></h3><p><span lang="zh-CN">以直线定位台为例，裁判按事先设定的公差逐毫秒检查轨迹，独立判定是否到位。</span><span lang="en">For the linear stage, a separate evaluator checks each millisecond of motion against the specified tolerance.</span></p></div>
 <div><h3><span lang="zh-CN">偏差记录</span><span lang="en">Failure records</span></h3><p><span lang="zh-CN">轨迹保留超出公差的时刻和位置。记录不全或版本不符时，裁判不出分。</span><span lang="en">The trace shows when and where the stage moved out of tolerance. Incomplete records or mismatched versions prevent scoring.</span></p></div>
 <div><h3><span lang="zh-CN">对照试验</span><span lang="en">Comparative trials</span></h3><p><span lang="zh-CN">保留工位布局，换一件工具或一项任务，比较两次运动轨迹。</span><span lang="en">Keep the layout fixed, change a tool or task, and compare the two trajectories.</span></p></div>
