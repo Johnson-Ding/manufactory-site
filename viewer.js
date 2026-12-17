@@ -17,20 +17,9 @@
   }
   function choose(i){
     selected=i
+    shot=0
     el('catalog').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
     detail()
-  }
-  function plan(i){
-    const shape=[
-      'M28 85H202L252 35H294V70H269L220 120H28ZM220 120L249 144H295V113H259L240 99M55 85V120M76 85V120M97 85V120M150 85V120M172 85V120',
-      'M68 53H135L154 72H252V144H68ZM69 144L48 80H223L252 144ZM90 97H151V111H90Z',
-      'M45 60Q100 43 160 70Q220 43 275 60V139Q212 120 160 150Q101 120 45 139ZM160 70V150M67 81L130 90M67 98L130 107M190 91L253 81M190 108L253 98',
-      'M36 128H284V145H36ZM63 128V77H109V128M211 128V77H257V128M109 128V65H211V128ZM140 25H180V48H165V57H155V48H140Z',
-      'M54 44H266V144H54ZM121 70H184V117H121ZM74 61H99V85H74ZM213 82H243V124H213ZM100 75H121M184 94H213M146 117V133H245M173 70V57H245',
-      'M24 139H295M57 81H208V117H57ZM80 81V41H153V81M166 81V56H189V81M81 117A11 11 0 1 0 103 117M158 117A11 11 0 1 0 180 117M246 139L264 75L282 139ZM255 111H273',
-      'M41 67Q96 177 155 67ZM49 67Q96 47 146 67M170 132H282V144H170ZM178 132L166 55M199 132L187 55M220 132L208 55M241 132L229 55M262 132L250 55'
-    ][i]
-    return '<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#eef7ff"/><g stroke="#cce3f6" stroke-width=".8">'+Array.from({length:16},(_,j)=>'<path d="M'+j*20+' 0v180 M0 '+j*20+'h320"/>').join('')+'</g><path d="'+shape+'" fill="#b6ddff" fill-rule="evenodd" stroke="#13588e" stroke-linejoin="round" stroke-width="2.6"/><path d="M20 24h32M20 24V48M300 156h-32M300 156v-24" stroke="#4189c7" fill="none"/></svg>'
   }
   const checks=[
     ['对照包裹编号和出口，记录卡滞。','Compare parcel IDs to exit bins and record jams.'],
@@ -41,7 +30,7 @@
     ['检查最小避障距离和货箱滑移。','Measure obstacle clearance and cargo slip.'],
     ['检查餐碟是否入槽并在松手后保持稳定。','Check rack alignment and stability after release.']]
   function catalog(){
-    el('catalog').innerHTML=cases.map((c,i)=>`<button class="slot" data-id="${safe(c.case_id)}" aria-pressed="${i===selected}" aria-controls="focus-case"><span class="frame">${plan(i)}</span><b>${safe(t(...c.name))}</b></button>`).join('')
+    el('catalog').innerHTML=cases.map((c,i)=>`<button class="slot" data-id="${safe(c.case_id)}" aria-pressed="${i===selected}" aria-controls="focus-case"><span class="frame">${img(c.source.photos[0].path,t(...c.name))}</span><b>${safe(t(...c.name))}</b></button>`).join('')
     el('catalog').querySelectorAll('button').forEach((button,i)=>{
       button.onclick=()=>choose(i)
       button.onkeydown=e=>{
@@ -53,10 +42,24 @@
       }
     })
   }
+  let kind=0,shot=0
   function detail(){
-    const panel=el('focus-case')
-    const c=cases[selected]
-    panel.innerHTML=`<div class="scenePlan"><article><div class="eyebrow">SCN / ${pad(selected+1)} · ${t('任务示意','Task schematic')}</div><h3>${safe(t(...c.name))}</h3><p>${safe(t(...c.task))}</p><p>${t('验收方法','Verification')} · ${t(...checks[selected])}</p></article><figure>${plan(selected)}</figure></div>`
+    const panel=el('focus-case'),c=cases[selected],src=c.source
+    const sets=[src.photos.map(x=>x.path),c.blenderViews,c.physicsViews]
+    const names=[t('实拍','Photos'),'Blender',t('MuJoCo 初态','MuJoCo initial state')]
+    if(shot>=sets[kind].length)shot=0
+    const photo=src.photos[shot]
+    panel.innerHTML=`<div class="mediaGrid"><article><div class="eyebrow">SCN / ${pad(selected+1)}</div>
+      <h3>${safe(t(...c.name))}</h3><p>${safe(t(...c.task))}</p><p>${t('验收方法','Verification')} · ${t(...checks[selected])}</p>
+      <small>${safe(t(src.scope_zh,src.scope_en))}</small>
+      </article><figure><div class="switchMedia">${names.map((n,i)=>`<button aria-pressed="${kind===i}">${n}</button>`).join('')}</div>
+      ${img(sets[kind][shot],t(...c.name)+' · '+names[kind])}
+      <div class="switchShot">${sets[kind].map((v,i)=>`<button aria-pressed="${shot===i}">${pad(i+1)}</button>`).join('')}</div>
+      <small>${kind===0?`<a href="${safe(photo.source)}" target="_blank" rel="noopener">${safe(photo.author)}</a> · <a href="${safe(photo.license_url)}">${safe(photo.license)}</a>`:kind===1?t('展示渲染 · 机位与补景为估计','Presentation render · estimated camera and set dressing'):t('仿真初态 · 不代表任务完成','Initial simulation state · no task result')}</small></figure></div>`
+    for(const group of ['switchMedia','switchShot'])panel.querySelectorAll('.'+group+' button').forEach((b,i)=>b.onclick=()=>{
+      if(group==='switchMedia'){kind=i;shot=0}else shot=i
+      detail();panel.querySelectorAll('.'+group+' button')[i].focus({preventScroll:true})
+    })
   }
   window.refreshPreview=()=>{bench();catalog();detail()}
   function followCase(){
