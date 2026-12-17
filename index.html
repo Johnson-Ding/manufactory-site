@@ -1,29 +1,21 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <!-- Adapted for the local Real2Sim gallery from Johnson-Ding/manufactory-site. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Real2Sim-Manufactory — 从真实场景到虚拟世界，从仿真走向自主制造。</title>
+<title>Real2Sim-Manufactory — From real-world settings to virtual worlds. From simulation to autonomous manufacturing.</title>
 <script>
 const preference = 'manufactory-site.language'
 const titles = {en: 'Real2Sim-Manufactory — From real-world settings to virtual worlds. From simulation to autonomous manufacturing.', 'zh-CN': 'Real2Sim-Manufactory — 从真实场景到虚拟世界，从仿真走向自主制造。'}
-function matchLanguage(tag) {
-  const base = String(tag).split(/[-_]/)[0].toLowerCase()
-  return base === 'zh' ? 'zh-CN' : base === 'en' ? 'en' : null
-}
 function initialLanguage() {
   const requested = new URLSearchParams(location.search).get('lang')
   if (requested==='zh-CN'||requested==='en') return requested
   let saved
   try { saved = localStorage.getItem(preference) } catch {}
   if (saved === 'zh-CN' || saved === 'en') return saved
-  for (const tag of navigator.languages || []) {
-    const lang = matchLanguage(tag)
-    if (lang) return lang
-  }
-  return matchLanguage(navigator.language) || 'en'
+  return 'en'
 }
 function setLanguage(lang) {
   document.documentElement.lang = lang
@@ -418,7 +410,7 @@ html[lang=en] .hero h1{font-size:min(2.85vw,46px)}
 
 </nav>
 <div class="utilities">
-<div class="lang"><button aria-pressed="true" data-lang="zh-CN">中文</button><i aria-hidden="true">/</i><button aria-pressed="false" data-lang="en">EN</button></div>
+<div class="lang"><button aria-pressed="false" data-lang="zh-CN">中文</button><i aria-hidden="true">/</i><button aria-pressed="true" data-lang="en">EN</button></div>
 <a class="link readme" href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/main/README.zh-CN.md" target="_blank" rel="noopener">README <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
 </div>
 </header>
