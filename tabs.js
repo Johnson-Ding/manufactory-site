@@ -11,21 +11,19 @@ function drawHand(){
 }
 document.querySelectorAll('[data-hand]').forEach(b=>b.onclick=()=>{mode=b.dataset.hand;drawHand()})
 
-const tabs=[...document.querySelectorAll('[role=tab]')]
-const panels=tabs.map(t=>document.getElementById(t.getAttribute('aria-controls')))
+const panels=['overview','manufactory'].map(id=>document.getElementById(id))
+const projectLink=document.querySelector('nav a[href="#manufactory"]')
 function show(){
  const id=location.hash.slice(1)
  const active=Number(['manufactory','case','bootstrap','research','design','nail','process','films'].includes(id))
- tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',i===active);tab.tabIndex=i===active?0:-1;panels[i].hidden=i!==active})
+ panels.forEach((panel,i)=>panel.hidden=i!==active)
+ if(active)projectLink.setAttribute('aria-current','page')
+ else projectLink.removeAttribute('aria-current')
  if(!active)document.querySelectorAll('video').forEach(v=>v.pause())
  const section=document.getElementById(id)
  if(section&&section!==panels[active])section.scrollIntoView({behavior:'instant'})
  else scrollTo({top:0,behavior:'instant'})
 }
-tabs.forEach((tab,i)=>{
- tab.onclick=()=>{location.hash=i?'manufactory':'overview';show()}
- tab.onkeydown=e=>{if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();const next=tabs[e.key==='Home'?0:e.key==='End'?1:1-i];next.click();next.focus()}}
-})
 document.querySelectorAll('video').forEach(v=>v.onplay=()=>document.querySelectorAll('video').forEach(other=>{if(other!==v)other.pause()}))
 new MutationObserver(drawHand).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
 drawHand();show();addEventListener('hashchange',show)
