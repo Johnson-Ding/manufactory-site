@@ -9,10 +9,16 @@
   let selected=0
   function bench(){
     const target=el('bench-screen')
-    target.innerHTML=assemblyScene()
-    target.setAttribute('role','img')
+    if(!target.querySelector('input')){
+      target.innerHTML='<div class="compareHero"><img class="renderView" alt="" draggable="false" src="assembly-render.png"><img class="lineView" alt="" draggable="false" src="assembly-lines.png"><span aria-hidden="true"></span><input type="range" min="0" max="100" value="52"></div>'
+      const slider=target.querySelector('input')
+      slider.oninput=()=>slider.parentElement.style.setProperty('--cut',slider.value+'%')
+      slider.oninput()
+    }
+    target.querySelector('input').setAttribute('aria-label',t('向左拖看 Blender，向右拖看蓝色线稿','Drag left for Blender, right for the blueprint'))
+    target.setAttribute('role','group')
     target.setAttribute('aria-label',t('双臂机器人在工装上装配第三只手的目标示意','Illustration of a robot assembling a third hand on a fixture'))
-    el('caption').textContent=t('双臂机器人装配第三只手 · 目标示意','A robot assembles a third hand · Design goal')
+    el('caption').textContent=t('拖动对照线稿与 Blender · 装配示意','Drag to compare · Assembly concept')
     el('hint').innerHTML='<a href="#manufactory">Manufactory →</a>'
   }
   function choose(i){

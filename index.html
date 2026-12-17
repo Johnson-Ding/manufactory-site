@@ -397,7 +397,7 @@ html[lang=en] .hero h1{font-size:min(2.85vw,46px)}
 .ha-world{background:white;border-color:#86bae6}
 @media(max-width:540px){.ha-row>div{font-size:12px;padding:10px 2px;text-wrap:balance}.ha-shell{padding:12px 7px}.ha-core{font-size:13px}.ha-world{width:75%}}
 </style>
-<link rel="stylesheet" href="seat.css"></head>
+<link rel="stylesheet" href="seat.css?v=aligned"></head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -436,8 +436,8 @@ html[lang=en] .hero h1{font-size:min(2.85vw,46px)}
 <p><span lang="zh-CN">用现场视频和实测尺寸搭建虚拟工位。在 MuJoCo 中试跑机器人任务，用运动轨迹验收结果。</span><span lang="en">Build a virtual workcell from footage and measurements. Run a robot task in MuJoCo and verify the result against its trajectory.</span></p>
 <div class="cta">
 <a class="primary" href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/raw/main/downloads/manufactory-sim.zip" download="manufactory-sim.zip"><span lang="zh-CN">下载 Skills</span><span lang="en">Download Skills</span> <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
-<button id="copy-install" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span lang="zh-CN">复制给 Claude Code</span><span lang="en">Copy for Claude Code</span></button>
-</div><div class="shortcuts"><a class="link" href="#gallery"><span lang="zh-CN">查看案例</span><span lang="en">Explore cases</span></a><a class="link" href="#start"><span lang="zh-CN">试跑工位</span><span lang="en">First run</span></a>
+<button id="copy-install" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span lang="zh-CN">复制 Agent 指令</span><span lang="en">Copy agent prompt</span></button>
+</div><div class="agentList">Codex · Claude Code · OpenCode · <span lang="en">Other agents</span><span lang="zh-CN">其他 Agent</span></div><div class="shortcuts"><a class="link" href="#gallery"><span lang="zh-CN">查看案例</span><span lang="en">Explore cases</span></a><a class="link" href="#start"><span lang="zh-CN">试跑工位</span><span lang="en">First run</span></a>
 <a class="link" href="#experiments"><span lang="zh-CN">三指纠错</span><span lang="en">Grasp correction</span></a><a class="link" href="#manufactory"><span lang="zh-CN">自举安装</span><span lang="en">Bootstrap assembly</span></a>
 </div>
 </div>
@@ -472,16 +472,16 @@ html[lang=en] .hero h1{font-size:min(2.85vw,46px)}
 <p class="product"><span lang="zh-CN">下载 Manufactory Skills，在你熟悉的 AI 编程环境中搭建第一个工位。</span><span lang="en">Download Manufactory Skills and build your first workcell with your preferred coding agent.</span></p>
 <p class="product"><a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/archive/refs/heads/main.zip"><span lang="zh-CN">下载完整源码</span><span lang="en">Source ZIP</span></a> · <a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory">GitHub</a> · <a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/main/downloads/SHA256SUMS">Skills SHA-256</a> · <a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/blob/main/research/README.md"><span lang="zh-CN">训练与复现</span><span lang="en">Training and reproduction</span></a></p>
 <div class="onboard"><div>
-<h3><span lang="zh-CN">用 Claude Code 安装</span><span lang="en">Install with Claude Code</span></h3>
-<p><span lang="zh-CN">将 <a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/raw/main/downloads/manufactory-sim.zip" download="manufactory-sim.zip">manufactory-sim.zip</a> 放进新的空项目。在这里打开 Claude Code，把首屏复制的指令粘贴到对话框，发送后逐项审核。复制不会自动安装。</span><span lang="en">Save <a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/raw/main/downloads/manufactory-sim.zip" download="manufactory-sim.zip">manufactory-sim.zip</a> in an empty project. Open Claude Code there, paste the copied instruction in chat, send it and review tool requests. Copying alone does not install anything.</span></p>
-<p><span lang="zh-CN">安装后在新会话用 /manufactory-sim。已离线验证技能识别，未实测在线模型代装。完整项目另含 MCP 工具服务。</span><span lang="en">Try /manufactory-sim in a new session. Offline testing confirmed discovery only. Installation by a live model is unverified. The full project also includes the MCP tool server.</span></p>
-</div><div class="sample" id="instruction" tabindex="-1"><span lang="zh-CN">请检查当前目录的 manufactory-sim.zip，仅在本项目 .claude/skills 中安装，遇同名目录就停止。先说明依赖并等我确认，再用 uv 和 Python 3.12 运行技能的 line demo 合成定位练习，说明 PASS 和 FAIL 的判定依据。</span><span lang="en">Inspect manufactory-sim.zip in this folder and install it only under this project’s .claude/skills. Stop if the skill exists. Explain dependencies and wait for approval, then use uv and Python 3.12 to run the skill’s synthetic line demo and show the PASS and FAIL results and explain each verdict.</span></div></div>
+<h3><span lang="zh-CN">用编程 Agent 安装</span><span lang="en">Install with a coding agent</span></h3>
+<p><span lang="zh-CN">将 <a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/raw/main/downloads/manufactory-sim.zip" download="manufactory-sim.zip">manufactory-sim.zip</a> 放进新的空项目。在这里打开 Codex、Claude Code、OpenCode 等编程 Agent，把首屏复制的指令粘贴到对话框，发送后逐项审核。复制不会自动安装。</span><span lang="en">Save <a href="https://github.com/Johnson-Ding/Bootstrapping-Manufactory/raw/main/downloads/manufactory-sim.zip" download="manufactory-sim.zip">manufactory-sim.zip</a> in an empty project. Open Codex, Claude Code, OpenCode or another coding agent there, paste the copied instruction in chat, send it and review tool requests. Copying alone does not install anything.</span></p>
+<p><span lang="zh-CN">安装后在新会话中请 Agent 使用 manufactory-sim。仅在 Claude Code 离线验证过技能识别。完整项目另含 MCP 工具服务。</span><span lang="en">In a new session, ask your agent to use manufactory-sim. Only Claude Code skill discovery was tested offline. The full project also includes the MCP tool server.</span></p>
+</div><div class="sample" id="instruction" tabindex="-1"><span lang="zh-CN">请检查当前目录的 manufactory-sim.zip，按你当前的 Agent 类型仅在本项目安装一份技能。Codex 用 .agents/skills，Claude Code 用 .claude/skills，OpenCode 用 .opencode/skills。其他 Agent 请先核对项目级技能目录。目录不明确或已有同名技能就停止。先说明依赖并等我确认，再用 uv 和 Python 3.12 运行技能的 line demo 合成定位练习，说明 PASS 和 FAIL 的判定依据。</span><span lang="en">Inspect manufactory-sim.zip in this folder and install one project-local copy for the current agent. Use .agents/skills for Codex, .claude/skills for Claude Code, or .opencode/skills for OpenCode. For other agents, verify the project skill directory first. Stop if unsure or if the skill already exists. Explain dependencies and wait for approval, then use uv and Python 3.12 to run the skill’s synthetic line demo and show the PASS and FAIL results and explain each verdict.</span></div></div>
 <div class="indexing" id="start"><div><h3><span lang="zh-CN">命令行试跑 · 直线定位台</span><span lang="en">First run in the terminal</span></h3>
 <p><span lang="zh-CN">无需助手。准备 uv、Python 3.12 和 unzip。图文报告另需 OpenGL 与 Blender 5。在只有 ZIP 的新项目中用 POSIX 终端执行。首次会下载依赖。已安装时只用首尾两行，复跑请换输出目录。</span><span lang="en">No assistant required. Use uv, Python 3.12 and unzip. Rendered reports also need OpenGL and Blender 5. Run in a POSIX shell in a new folder containing only the ZIP. First use downloads dependencies. If installed, use only the first and last lines. Repeat in a fresh output folder.</span></p>
-<p><span lang="zh-CN">直接查看终端结果。末 200 毫秒保持在 430 ± 1 毫米内才通过。430 毫米指令应显示 PASS，420 毫米应显示 FAIL。这是入门练习，与研究案例分开。</span><span lang="en">Read the terminal results. Hold 430 ± 1 mm for the last 200 ms. Expect PASS for the 430 mm command and FAIL for 420 mm. This tutorial is separate from the research case.</span></p></div><pre>SKILL=.claude/skills/manufactory-sim
+<p><span lang="zh-CN">直接查看终端结果。末 200 毫秒保持在 430 ± 1 毫米内才通过。430 毫米指令应显示 PASS，420 毫米应显示 FAIL。这是入门练习，与研究案例分开。</span><span lang="en">Read the terminal results. Hold 430 ± 1 mm for the last 200 ms. Expect PASS for the 430 mm command and FAIL for 420 mm. This tutorial is separate from the research case.</span></p></div><pre>SKILL=skills/manufactory-sim
 test ! -e "$SKILL" &amp;&amp;
-  mkdir -p .claude/skills &amp;&amp;
-  unzip -n manufactory-sim.zip -d .claude/skills &amp;&amp;
+  mkdir -p skills &amp;&amp;
+  unzip -n manufactory-sim.zip -d skills &amp;&amp;
   uv run --no-project --python 3.12 --with-requirements "$SKILL/scripts/requirements.txt" python "$SKILL/scripts/sim.py" line demo first-station</pre></div></section>
 <section id="skills" class="wrap block">
 <div class="eyebrow">05 / EMBODIED HARNESS</div>
@@ -529,10 +529,8 @@ test ! -e "$SKILL" &amp;&amp;
 <figure>
 <div class="strip angles"><button data-cam="hand" aria-pressed="true"><span lang="zh-CN">三指手</span><span lang="en">Three-finger hand</span></button><button data-cam="close" aria-pressed="false"><span lang="zh-CN">触点近景</span><span lang="en">Contact detail</span></button></div>
 <div class="viewport"><canvas width="960" height="540"></canvas>
-<span class="stamp" style="left:10px"><span lang="zh-CN">线稿</span><span lang="en">LINES</span></span><span class="stamp" style="right:10px">BLENDER</span>
-<div class="rail"></div><input class="slice" type="range" min="0" max="100" value="18" aria-label="Line art / Blender"></div>
+</div>
 <div class="strip"><button class="play">▶</button><input class="time" type="range" min="0" max="7.38" step=".001" value="1.172" aria-label="Replay time"><output>24.57 s</output></div>
-<small><span lang="zh-CN">左拖看 Blender，右拖看同帧线稿。拖动时间轴可逐段回看。</span><span lang="en">Drag left for Blender or right for the matching outlines. Scrub the timeline to inspect the motion.</span></small>
 </figure>
 <div><div class="eyebrow">01 / <span lang="zh-CN">触觉反馈</span><span lang="en">TOUCH FEEDBACK</span></div>
 <h3><span lang="zh-CN">拇指碰边后，横移 3.2 毫米</span><span lang="en">A 3.2 mm correction</span></h3>
@@ -648,5 +646,5 @@ installButton.onclick = async () => {
 }
 updateLanguage(document.querySelector('[data-lang="' + document.documentElement.lang + '"]'))
 </script>
-<script src="gallery.js?v=media1"></script><script src="diagram.js"></script><script src="viewer.js?v=media1"></script><script src="gear.js"></script><script src="tabs.js?v=nav2"></script><script src="samples.js"></script><script src="experiment.js"></script><script src="seat.js"></script></body>
+<script src="gallery.js?v=media1"></script><script src="diagram.js"></script><script src="viewer.js?v=aligned"></script><script src="gear.js"></script><script src="tabs.js?v=nav2"></script><script src="samples.js"></script><script src="experiment.js"></script><script src="seat.js?v=plain"></script></body>
 </html>
