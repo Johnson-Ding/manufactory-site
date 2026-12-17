@@ -1,0 +1,25 @@
+#seat{margin:32px 0;display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:clamp(20px,3vw,60px);align-items:center;color:#123b63}
+#seat figure{margin:0;min-width:0}
+#seat .viewport{position:relative;overflow:hidden;border-radius:9px;background:#dceefc url(films/seat.jpg) center/cover;--cut:18%}
+#seat canvas{display:block;width:100%;aspect-ratio:16/9}
+#seat .rail{position:absolute;inset:0 auto 0 var(--cut);border-left:2px solid white;filter:drop-shadow(0 1px 3px #102d5090);pointer-events:none}
+#seat .rail:before{content:'‹  ›';white-space:pre;position:absolute;top:50%;transform:translate(-52%,-50%);background:white;border-radius:50%;font:bold 18px/36px Arial;width:36px;text-align:center}
+#seat .slice{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#seat .viewport:focus-within{outline:3px solid #2085dc}
+#seat .stamp{position:absolute;bottom:10px;background:#0a2a47d9;color:white;padding:5px 8px;font:11px monospace;letter-spacing:.05em;border-radius:4px;pointer-events:none}
+#seat .strip{display:flex;align-items:center;gap:10px;margin:12px 0}
+#seat .time{min-width:0;flex:1;accent-color:#1266af}
+#seat button{font:inherit;color:#135183;border:1px solid #bed7ec;background:#f4faff;border-radius:5px;padding:9px 12px;cursor:pointer}
+#seat button[aria-pressed=true],#seat .play{color:#fff;background:#0d5798;border-color:#0d5798}
+#seat button:focus-visible{outline:3px solid #619ddb}
+#seat .play{width:78px;font-size:14px}
+#seat output{font:13px monospace}
+#seat h3{font-size:clamp(24px,2vw,34px);letter-spacing:-.03em;line-height:1.2;margin:12px 0;text-wrap:balance}
+#seat p{font-size:16px;line-height:1.65;margin:12px 0}
+#seat small,#experiments .seatNote{font-size:13px;line-height:1.6;color:#466482}
+#seat .seatSteps{display:grid;gap:5px}
+#seat .seatSteps button{text-align:left;font-size:14px}
+#seat .seatSteps b{font:12px monospace;display:inline-block;width:65px}
+#seat .angles{flex-wrap:wrap;font-size:14px}
+#experiments details summary{cursor:pointer;font-weight:600;color:#12528d;margin:20px 0;padding-block:14px;border-top:1px solid #b4d3ed}
+@media(max-width:880px){#seat{grid-template-columns:100%;gap:6px}#seat .stamp{font-size:9px;padding:4px}#seat .angles{font-size:13px}#seat button{padding:9px}}
