@@ -413,7 +413,12 @@ html[lang=en] .hero h1{font-size:min(2.85vw,46px)}
 .ha-row:lang(en){grid-template-columns:1fr;gap:2px}.ha-row:lang(en) div{padding:2px}
 }
 </style>
-<link rel="stylesheet" href="seat.css?v=aligned"></head>
+<link rel="stylesheet" href="seat.css?v=aligned"><style>
+header.wrap nav .studio-entry{color:var(--blue);font-weight:650}
+@media(min-width:1181px) and (max-width:1440px){header.wrap nav{gap:16px}}
+@media(max-width:640px){header.wrap nav{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:0 5px}header.wrap nav a:first-child{grid-column:1/-1}}
+</style>
+</head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -438,6 +443,7 @@ html[lang=en] .hero h1{font-size:min(2.85vw,46px)}
 <a href="#download"><span lang="zh-CN">开始使用</span><span lang="en">Get Started</span></a>
 <a href="#equipment"><span lang="zh-CN">设备库</span><span lang="en">Equipment Library</span></a>
 
+<a class="studio-entry" href="./studio/" target="_blank" rel="noopener"><span lang="zh-CN">Studio 体验版</span><span lang="en">Studio Beta</span> ↗</a>
 </nav>
 <div class="utilities">
 <div class="lang"><button aria-pressed="false" data-lang="zh-CN">中文</button><i aria-hidden="true">/</i><button aria-pressed="true" data-lang="en">EN</button></div>
