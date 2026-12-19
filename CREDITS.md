@@ -32,3 +32,7 @@ Equipment line drawings are projected from project workshop models. They illustr
 - [Kueche 2010-by-RaBoe-03.jpg](https://commons.wikimedia.org/wiki/File:Kueche_2010-by-RaBoe-03.jpg) · © Ra Boe / Wikipedia · [CC BY-SA 3.0 de](https://creativecommons.org/licenses/by-sa/3.0/de/) · Resized, JPEG re-encoded and metadata stripped. · [14698810](photos/14698810.jpg)
 - [Kueche 2010-by-RaBoe-05.jpg](https://commons.wikimedia.org/wiki/File:Kueche_2010-by-RaBoe-05.jpg) · © Ra Boe / Wikipedia · [CC BY-SA 3.0 de](https://creativecommons.org/licenses/by-sa/3.0/de/) · Resized, JPEG re-encoded and metadata stripped. · [14698815](photos/14698815.jpg)
 - [Kueche 2010-by-RaBoe-08.jpg](https://commons.wikimedia.org/wiki/File:Kueche_2010-by-RaBoe-08.jpg) · © Ra Boe / Wikipedia · [CC BY-SA 3.0 de](https://creativecommons.org/licenses/by-sa/3.0/de/) · Resized, JPEG re-encoded and metadata stripped. · [14698821](photos/14698821.jpg)
+
+## Studio · RB-Y1A
+
+[Studio](studio/index.html) and its general Skill bundle include a simplified visual model from [Rainbow Robotics rby1-sdk](https://github.com/RainbowRobotics/rby1-sdk/tree/dc2b2c35cfc41f9dc0a2793540e94ec25566e8a1/models/rby1a/mujoco). Copyright 2024–2025 Rainbow Robotics. Apache 2.0 license and notice included in Studio. [Changes and sources](https://github.com/Johnson-Ding/Real2Sim-for-Manufactory/tree/main/studio/rby1). Three.js is distributed under the MIT license included in the HTML.
